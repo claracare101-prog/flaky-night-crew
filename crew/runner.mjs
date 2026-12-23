@@ -21,7 +21,9 @@ async function loadState(out) {
 
 function runSuite(target) {
   return new Promise((resolveRun) => {
-    const child = spawn(process.execPath, ['--test', '--test-reporter=tap', '--test-randomize'], { cwd: target, stdio: ['ignore', 'pipe', 'pipe'] });
+    const major = Number(process.versions.node.split('.')[0]);
+    const args = ['--test', '--test-reporter=tap', ...(major >= 24 ? ['--test-randomize'] : [])];
+    const child = spawn(process.execPath, args, { cwd: target, stdio: ['ignore', 'pipe', 'pipe'] });
     let stdout = '';
     let stderr = '';
     child.stdout.on('data', (chunk) => { stdout += chunk; });
