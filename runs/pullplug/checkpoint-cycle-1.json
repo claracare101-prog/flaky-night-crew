@@ -1,0 +1,142 @@
+{
+  "state": {
+    "id": "workflow_checkpoint_746332ae-f0b1-4126-b729-0168d475fd10",
+    "phase": "finished",
+    "superstep": 3,
+    "createdAt": "2026-12-23T00:41:11.377Z",
+    "completedNodeIds": [
+      "input",
+      "batch",
+      "analyze",
+      "final"
+    ],
+    "scheduledNodeIds": [
+      "input",
+      "batch",
+      "analyze",
+      "final"
+    ],
+    "matchedEdgeIds": [
+      "input-batch",
+      "batch-analyze",
+      "analyze-final"
+    ],
+    "nextNodeIds": [],
+    "state": {
+      "input": {
+        "cycle": "1"
+      },
+      "nodes": {
+        "input": {
+          "cycle": "1"
+        },
+        "batch": {
+          "id": "tool_call_9a95758a-c2a0-4884-905f-3f97b1059bf3",
+          "name": "batch",
+          "ok": true,
+          "content": {
+            "summary": "{\"cached\":true,\"cycle\":1}"
+          },
+          "metadata": {
+            "durationMs": 2
+          }
+        },
+        "analyze": {
+          "id": "run_8be61047-d467-4646-a51a-4d2a4173065b",
+          "agentId": "analyst",
+          "sessionId": "session_056b7490-3848-454b-9439-e810f0e3d228",
+          "traceId": "trace_b9754ec3-e946-454a-8678-69abf74b5944",
+          "content": "No test failures or suspect tests are present in the supplied summary. The payload is only {\"cached\":true,\"cycle\":1} — a cache hit with no cycle details — so there are no test names, failure excerpts, or flaky/suspect/broken entries to classify. Please provide the test summary with failure excerpts (test names, error messages, retry counts, or timing data) and I will classify each as timing, randomness, order-dependence, or other, one line per test.",
+          "toolResults": [],
+          "learningItems": 0,
+          "memoriesWritten": 0
+        },
+        "final": "No test failures or suspect tests are present in the supplied summary. The payload is only {\"cached\":true,\"cycle\":1} — a cache hit with no cycle details — so there are no test names, failure excerpts, or flaky/suspect/broken entries to classify. Please provide the test summary with failure excerpts (test names, error messages, retry counts, or timing data) and I will classify each as timing, randomness, order-dependence, or other, one line per test."
+      },
+      "steps": [
+        {
+          "nodeId": "input",
+          "kind": "input",
+          "status": "succeeded",
+          "superstep": 0,
+          "startedAt": "2026-12-23T00:41:03.818Z",
+          "endedAt": "2026-12-23T00:41:03.822Z",
+          "input": {
+            "cycle": "1"
+          },
+          "output": {
+            "cycle": "1"
+          }
+        },
+        {
+          "nodeId": "batch",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 1,
+          "startedAt": "2026-12-23T00:41:03.825Z",
+          "endedAt": "2026-12-23T00:41:03.833Z",
+          "input": {
+            "cycle": "1"
+          },
+          "output": {
+            "id": "tool_call_9a95758a-c2a0-4884-905f-3f97b1059bf3",
+            "name": "batch",
+            "ok": true,
+            "content": {
+              "summary": "{\"cached\":true,\"cycle\":1}"
+            },
+            "metadata": {
+              "durationMs": 2
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_9a95758a-c2a0-4884-905f-3f97b1059bf3",
+            "name": "batch",
+            "ok": true,
+            "content": {
+              "summary": "{\"cached\":true,\"cycle\":1}"
+            },
+            "metadata": {
+              "durationMs": 2
+            }
+          }
+        },
+        {
+          "nodeId": "analyze",
+          "kind": "agent",
+          "status": "succeeded",
+          "superstep": 2,
+          "startedAt": "2026-12-23T00:41:03.836Z",
+          "endedAt": "2026-12-23T00:41:11.343Z",
+          "input": "Current test summary and failure excerpts:\n{\"cached\":true,\"cycle\":1}",
+          "output": {
+            "id": "run_8be61047-d467-4646-a51a-4d2a4173065b",
+            "agentId": "analyst",
+            "sessionId": "session_056b7490-3848-454b-9439-e810f0e3d228",
+            "traceId": "trace_b9754ec3-e946-454a-8678-69abf74b5944",
+            "content": "No test failures or suspect tests are present in the supplied summary. The payload is only {\"cached\":true,\"cycle\":1} — a cache hit with no cycle details — so there are no test names, failure excerpts, or flaky/suspect/broken entries to classify. Please provide the test summary with failure excerpts (test names, error messages, retry counts, or timing data) and I will classify each as timing, randomness, order-dependence, or other, one line per test.",
+            "toolResults": [],
+            "learningItems": 0,
+            "memoriesWritten": 0
+          },
+          "runtimeRunId": "run_8be61047-d467-4646-a51a-4d2a4173065b",
+          "runtimeTraceId": "trace_b9754ec3-e946-454a-8678-69abf74b5944"
+        },
+        {
+          "nodeId": "final",
+          "kind": "output",
+          "status": "succeeded",
+          "superstep": 3,
+          "startedAt": "2026-12-23T00:41:11.367Z",
+          "endedAt": "2026-12-23T00:41:11.367Z",
+          "input": "No test failures or suspect tests are present in the supplied summary. The payload is only {\"cached\":true,\"cycle\":1} — a cache hit with no cycle details — so there are no test names, failure excerpts, or flaky/suspect/broken entries to classify. Please provide the test summary with failure excerpts (test names, error messages, retry counts, or timing data) and I will classify each as timing, randomness, order-dependence, or other, one line per test.",
+          "output": "No test failures or suspect tests are present in the supplied summary. The payload is only {\"cached\":true,\"cycle\":1} — a cache hit with no cycle details — so there are no test names, failure excerpts, or flaky/suspect/broken entries to classify. Please provide the test summary with failure excerpts (test names, error messages, retry counts, or timing data) and I will classify each as timing, randomness, order-dependence, or other, one line per test."
+        }
+      ]
+    },
+    "graphFingerprint": "2468d7ff2ecaafcc2215dfff751e09e968a540e841e2d8a02a5e84998859bfc2"
+  },
+  "input": {
+    "cycle": "1"
+  }
+}

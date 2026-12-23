@@ -1,0 +1,14 @@
+{
+  "name": "corner-store-service",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Small sample service with a TTL cache, retry backoff, shared store and pricing helpers.",
+  "type": "module",
+  "exports": "./src/index.js",
+  "scripts": {
+    "test": "node --test --test-concurrency=1 --test-randomize"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
