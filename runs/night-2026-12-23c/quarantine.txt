@@ -1,0 +1,4 @@
+lists active promotions
+keeps the backoff delay close to the base delay
+keeps entries available until their ttl runs out
+
