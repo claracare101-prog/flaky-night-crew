@@ -122,7 +122,19 @@ export async function runCycle({ target, out, cycle, batchRuns, state, saveCheck
   }
   const output = result.output ?? result.state?.nodes?.final?.content ?? result.state?.nodes?.analyze?.content ?? '';
   const usage = collectUsage({ result, usageEvents });
-  return { analysis: String(output), summary: summarize(await readAllResults(out)), usage };
+  const analysis = extractText(output) || extractText(result.state?.nodes?.analyze?.content) || '';
+  if (!analysis) await log(`analysis empty cycle=${cycle}: analyst returned no text (provider unreachable or step failed)`);
+  return { analysis: analysis || `Analysis unavailable for cycle ${cycle}: analyst returned no text.`, summary: summarize(await readAllResults(out)), usage };
+}
+
+function extractText(value) {
+  if (typeof value === 'string') return value.trim();
+  if (!value || typeof value !== 'object') return '';
+  for (const key of ['content', 'text', 'output', 'message']) {
+    const text = extractText(value[key]);
+    if (text) return text;
+  }
+  return '';
 }
 
 function collectUsage(value) {
