@@ -53,7 +53,7 @@ The exact report depends on the suite and the number of runs. `quarantine.txt` c
 
 ## Tools used
 
-Built with Tirion by Sonar. Agents run on Omega by Future AGI. SonarQube Cloud project: link added after first analysis.
+Built with Tirion by Sonar. Agents run on Omega by Future AGI. SonarQube Cloud project: https://sonarcloud.io/summary/overall?id=claracare101-prog_flaky-night-crew&branch=main
 
 ## Honest limits
 
