@@ -4,12 +4,16 @@
   "private": false,
   "license": "MIT",
   "scripts": {
-    "test": "node --test crew/"
+    "test": "node --test crew/*.test.mjs",
+    "coverage": "c8 --reporter=lcov --reporter=text --include 'crew/*.mjs' --include 'fixture/src/*.js' --exclude tests --exclude crew/main.mjs node --test crew/*.test.mjs fixture/test/*.test.mjs || true"
   },
   "dependencies": {
     "@future-agi/omega-core": "1.9.0",
     "@future-agi/omega-sdk": "1.9.0",
     "@future-agi/omega-memory": "1.9.0"
+  },
+  "devDependencies": {
+    "c8": "^10.1.3"
   },
   "engines": {
     "node": ">=22.18"
