@@ -5,7 +5,10 @@
   there is a real gap in crew.log from 11:45Z to 16:30Z. We are not hiding that gap.
 - Resumed from the Omega/state checkpoint at 16:30:51Z (`resume detected cycles=1,2,3,4,5,6`
   in crew.log); finished cycles were not repeated and results were not duplicated.
-  Cycles 7-9 completed by 16:51Z, and the crew kept cycling after that.
+  Cycles 7-11 completed by 17:11Z (220 suite runs total); the process was then
+  stopped by hand at 17:19Z during the sleep before cycle 12 so this log could be
+  committed before the submission deadline. Two earlier attempts the same day also
+  died with host replacements (07:46-08:56 and 11:07-12:47 WIB).
 - So the wall-clock span from start passes six hours, but it was not six uninterrupted
   hours on one host. The checkpoint/resume path is exactly what carried the run across
   the host replacement. Judge the log as-is: crew.log, state.json, results.jsonl,
